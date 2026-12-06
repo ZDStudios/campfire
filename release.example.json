@@ -1,0 +1,7 @@
+{
+  "_comment": "Pick one: publish to GitHub Releases (set brand.json updateUrl to https://github.com/<owner>/<repo>/releases/latest/download), or upload to your own server over SSH (updateUrl = that folder's URL).",
+  "github": "your-name/your-campfire",
+  "host": "user@your-server.example.com",
+  "key": "~/.ssh/id_ed25519",
+  "dir": "/var/www/campfire/updates"
+}

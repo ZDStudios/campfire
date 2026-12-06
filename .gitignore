@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-test/
+.test-home/
+.showcase-home/
+.video-home/
+.claude/
+*.log
+dist-video/

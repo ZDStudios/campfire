@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campfire · Minecraft launcher for your crew</title>
+<meta name="description" content="Campfire is a free Minecraft launcher for friends. Press Install, then Play: Minecraft, Java, mods and the server are all set up for you.">
+<meta property="og:title" content="Campfire: your crew's Minecraft, one click away">
+<meta property="og:description" content="Install, Play, you're in. Mods, Java and the server list are handled for you.">
+<meta property="og:image" content="assets/shot-home.jpg">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face { font-family: 'Bricolage'; src: url('assets/bricolage-latin.woff2') format('woff2'); font-weight: 500 800; font-display: swap; }
+:root, [data-theme="ember"] { --bg:#13100e; --bg-2:#0f0c0b; --surface:#1d1815; --surface-2:#26201c; --surface-3:#2f2823; --border:#ffffff12; --border-2:#ffffff22; --text:#f6ede4; --text-2:#c2b4a6; --text-3:#8a7c70; --accent:#ff8a3d; --accent-2:#ffb347; --ink:#1d0f04; --soft:#ff8a3d1f; --sky-1:#1a1220; --sky-2:#3a1d1a; --hill-1:#2a1d18; --hill-2:#1d1512; --hill-3:#120d0b; --star:#ffe9c9; --ok:#7bd88f; }
+[data-theme="midnight"] { --bg:#0c1018; --bg-2:#090c13; --surface:#131a26; --surface-2:#1a2332; --surface-3:#222d40; --text:#e8eef8; --text-2:#a7b4c8; --text-3:#6f7d93; --accent:#5cc8ff; --accent-2:#8fdcff; --ink:#04121c; --soft:#5cc8ff1f; --sky-1:#0a1024; --sky-2:#14244a; --hill-1:#17223a; --hill-2:#101a2d; --hill-3:#0a111f; --star:#dff3ff; }
+[data-theme="grove"] { --bg:#0e130f; --bg-2:#0a0f0b; --surface:#161e17; --surface-2:#1e281f; --surface-3:#263228; --text:#ebf3e6; --text-2:#b0c2a8; --text-3:#788a71; --accent:#8bd450; --accent-2:#b5e67f; --ink:#0c1a03; --soft:#8bd4501f; --sky-1:#0f1d1a; --sky-2:#23382a; --hill-1:#1d2e1e; --hill-2:#142116; --hill-3:#0c150d; --star:#f2ffe0; }
+[data-theme="nether"] { --bg:#140c0c; --bg-2:#0f0808; --surface:#1f1212; --surface-2:#2a1717; --surface-3:#351d1c; --text:#f8e8e4; --text-2:#cfa9a1; --text-3:#91706a; --accent:#ff5a3c; --accent-2:#ff9a3c; --ink:#210500; --soft:#ff5a3c22; --sky-1:#2a0d0b; --sky-2:#4a1a10; --hill-1:#3b1512; --hill-2:#280e0d; --hill-3:#170807; --star:#ffb38a; }
+[data-theme="end"] { --bg:#100d16; --bg-2:#0c0a11; --surface:#191522; --surface-2:#221c2e; --surface-3:#2b243a; --text:#f1edf8; --text-2:#b9b0cc; --text-3:#7d7491; --accent:#e6dd7a; --accent-2:#c79cff; --ink:#1a1803; --soft:#e6dd7a1c; --sky-1:#0b0812; --sky-2:#251a3a; --hill-1:#2a2238; --hill-2:#1c1728; --hill-3:#110e19; --star:#f5f0c8; }
+[data-theme="daylight"] { --bg:#f6f1ea; --bg-2:#efe7dc; --surface:#fffdf9; --surface-2:#f3ece2; --surface-3:#e9e0d3; --border:#2b1d1014; --border-2:#2b1d1026; --text:#2a1f17; --text-2:#5e4f43; --text-3:#8f8072; --accent:#e8661e; --accent-2:#f39a3a; --ink:#fff; --soft:#e8661e1a; --sky-1:#9fd3f0; --sky-2:#ffd9a8; --hill-1:#7fb069; --hill-2:#5d9150; --hill-3:#3f6e3a; --star:#fff; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .5s, color .5s; }
+h1, h2, h3, .brand { font-family: 'Bricolage', 'Segoe UI', sans-serif; letter-spacing: -0.02em; margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.muted { color: var(--text-2); } .faint { color: var(--text-3); }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* header */
+header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
+header.scrolled { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px); border-color: var(--border); }
+header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; }
+.brand svg { width: 30px; height: 30px; }
+nav.links { display: flex; gap: 22px; margin-left: auto; font-weight: 550; font-size: 14.5px; color: var(--text-2); }
+nav.links a { position: relative; transition: color .2s; }
+nav.links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+nav.links a:hover { color: var(--text); } nav.links a:hover::after { transform: scaleX(1); }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 12px; font-weight: 650; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text); cursor: pointer; transition: transform .15s, background .2s, box-shadow .25s; font-size: 15px; white-space: nowrap; }
+.btn:hover { transform: translateY(-2px); background: var(--surface-3); }
+.btn.primary { background: var(--accent); color: var(--ink); border-color: transparent; box-shadow: 0 10px 30px -10px var(--accent); }
+.btn.primary:hover { background: var(--accent-2); box-shadow: 0 16px 40px -10px var(--accent); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
+.btn.lg { height: 56px; padding: 0 28px; font-size: 16.5px; border-radius: 14px; }
+
+/* hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 110px 0 80px; }
+.sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-1), var(--sky-2) 75%); transition: background .6s; }
+.stars { position: absolute; inset: 0 0 35% 0; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--star); animation: tw 4s ease-in-out infinite alternate; }
+@keyframes tw { from { opacity: .15; } to { opacity: .9; } }
+[data-theme="daylight"] .stars { opacity: 0; }
+.moon { position: absolute; right: 12%; top: 16%; width: 70px; height: 70px; border-radius: 50%; background: var(--star); opacity: .8; box-shadow: 0 0 80px 10px color-mix(in srgb, var(--star) 35%, transparent); }
+.hills { position: absolute; left: -2%; right: -2%; bottom: 0; height: 58%; }
+.hills svg { position: absolute; bottom: 0; width: 100%; height: 100%; }
+.embers { position: absolute; inset: 0; pointer-events: none; }
+.embers i { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 1px; background: var(--accent-2); box-shadow: 0 0 10px var(--accent); opacity: 0; animation: rise linear infinite; }
+@keyframes rise { 10% { opacity: .9; } 100% { transform: translate(var(--dx, 30px), -90vh); opacity: 0; } }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--border-2); font-size: 13.5px; font-weight: 600; color: var(--text-2); backdrop-filter: blur(8px); }
+.eyebrow b { background: var(--accent); color: var(--ink); padding: 2px 9px; border-radius: 999px; font-size: 12px; }
+.hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; margin: 22px 0 20px; font-weight: 800; }
+.hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 19px; color: var(--text-2); max-width: 520px; margin: 0 0 32px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.cta-note { margin-top: 18px; font-size: 13.5px; color: var(--text-3); display: flex; gap: 16px; flex-wrap: wrap; }
+.cta-note span { display: inline-flex; align-items: center; gap: 6px; }
+.shot-frame { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-2); background: var(--bg-2); box-shadow: 0 40px 100px -30px #000c, 0 0 0 1px #0004, 0 0 120px -40px var(--accent); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.hero .shot-frame { transform: perspective(1400px) rotateY(-9deg) rotateX(4deg); }
+.shot-frame .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--bg-2); border-bottom: 1px solid var(--border); }
+.shot-frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-3); }
+.scroll-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); color: var(--text-3); animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+section { padding: 110px 0; position: relative; }
+.sec-head { max-width: 640px; margin-bottom: 50px; }
+.sec-head .kicker { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.sec-head h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin: 10px 0 14px; }
+.sec-head p { color: var(--text-2); font-size: 17.5px; margin: 0; }
+.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* servers */
+.servers { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+.srv { position: relative; overflow: hidden; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); padding: 26px; display: grid; grid-template-columns: 96px 1fr; gap: 22px; transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+.srv:hover { transform: translateY(-4px); border-color: var(--border-2); box-shadow: 0 30px 60px -30px #000a; }
+.srv::before { content: ''; position: absolute; inset: -40% -10% auto auto; width: 300px; height: 300px; background: radial-gradient(circle, var(--soft), transparent 65%); pointer-events: none; }
+.srv img.logo { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; box-shadow: 0 14px 30px -10px #0009; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.srv:hover img.logo { transform: rotate(-4deg) scale(1.05); }
+.srv h3 { font-size: 26px; }
+.srv .tag { color: var(--text-2); margin: 4px 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+.dot.on { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ok) 0%, transparent); } }
+.srv .foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.addr { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 13.5px; background: var(--bg-2); padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); cursor: pointer; transition: border-color .2s; }
+.addr:hover { border-color: var(--accent); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.step { padding: 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); position: relative; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--accent); font: 800 20px 'Bricolage', sans-serif; margin-bottom: 18px; }
+.step h3 { font-size: 21px; margin-bottom: 6px; }
+.step p { margin: 0; color: var(--text-2); }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.tile { border-radius: 22px; background: var(--surface); border: 1px solid var(--border); padding: 26px; overflow: hidden; position: relative; transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.tile:hover { transform: translateY(-3px); border-color: var(--border-2); }
+.tile h3 { font-size: 21px; margin: 12px 0 6px; }
+.tile p { margin: 0; color: var(--text-2); font-size: 15px; }
+.tile .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--accent); display: grid; place-items: center; }
+.tile .shot { margin: 22px -26px -26px 26px; border-radius: 12px 0 0 0; border: 1px solid var(--border-2); border-right: 0; border-bottom: 0; box-shadow: 0 -10px 40px -10px #0008; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tile:hover .shot { transform: translate(-6px, -6px); }
+.t-wide { grid-column: span 4; } .t-mid { grid-column: span 3; } .t-sm { grid-column: span 2; }
+
+/* themes */
+.theme-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.theme-btn { border-radius: 16px; border: 2px solid var(--border); padding: 0; overflow: hidden; cursor: pointer; background: none; text-align: left; transition: transform .2s, border-color .2s; color: inherit; font: inherit; }
+.theme-btn:hover { transform: translateY(-3px); }
+.theme-btn.on { border-color: var(--accent); }
+.theme-btn .pv { height: 70px; }
+.theme-btn .nm { padding: 10px 12px; font-weight: 650; font-size: 14px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; }
+.theme-btn .nm b { display: flex; gap: 4px; } .theme-btn .nm b i { width: 11px; height: 11px; border-radius: 50%; }
+
+/* video */
+.video-box { border-radius: 22px; overflow: hidden; border: 1px solid var(--border-2); background: #000; box-shadow: 0 40px 100px -40px #000c, 0 0 120px -50px var(--accent); }
+.video-box video { width: 100%; display: block; }
+
+/* open source */
+.oss { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+pre.code { margin: 0; padding: 22px 24px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--border); font: 14px/1.8 'Cascadia Mono', Consolas, monospace; color: var(--text-2); overflow-x: auto; }
+pre.code .c { color: var(--text-3); } pre.code .k { color: var(--accent); }
+
+/* downloads */
+.dl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dl { border-radius: 18px; background: var(--surface); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; gap: 6px; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; }
+.dl:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 50px -25px var(--accent); }
+.dl.rec { border-color: var(--accent); background: linear-gradient(160deg, var(--soft), var(--surface) 60%); }
+.dl .os { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.dl .meta { font-size: 13px; color: var(--text-3); }
+.dl .go { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 650; font-size: 14px; }
+.notes { margin-top: 26px; padding: 22px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
+.notes ul { margin: 8px 0 0; padding-left: 20px; } .notes li { margin: 4px 0; } .notes b { color: var(--text); }
+
+footer { padding: 50px 0 60px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 14px; }
+footer .wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--surface-3); border: 1px solid var(--border-2); padding: 11px 18px; border-radius: 12px; font-weight: 600; transition: all .3s cubic-bezier(.2,.8,.2,1); z-index: 99; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+@media (max-width: 960px) {
+  nav.links { display: none; }
+  .hero .wrap, .oss { grid-template-columns: 1fr; }
+  .hero .shot-frame { transform: none !important; }
+  .moon { right: 6%; top: 74px; width: 44px; height: 44px; opacity: .55; }
+  .steps, .dl-grid { grid-template-columns: 1fr 1fr; }
+  .bento > * { grid-column: span 6 !important; }
+  .theme-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) { .steps, .dl-grid { grid-template-columns: 1fr; } .srv { grid-template-columns: 1fr; } section { padding: 80px 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <path fill="var(--accent)" d="M15 2h2v3h2v3h2v3h2v4h1v5h-1v3h-2v2H11v-2H9v-3H8v-5h1v-4h2V9h2V5h2z"/>
+    <path fill="var(--accent-2)" d="M15 10h2v3h2v3h1v4h-1v2h-6v-2h-1v-4h1v-3h2z"/>
+    <path fill="#fff6" d="M15 15h2v3h1v3h-4v-3h1z"/>
+    <rect x="4" y="24" width="24" height="3" rx="1" fill="#8a5a3b" transform="rotate(9 16 25.5)"/>
+    <rect x="4" y="24" width="24" height="3" rx="1" fill="#6b4329" transform="rotate(-9 16 25.5)"/>
+  </symbol>
+</svg>
+
+<header id="top"><div class="wrap">
+  <a class="brand" href="#"><svg><use href="#logo"/></svg>Campfire</a>
+  <nav class="links"><a href="#servers">Servers</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#video" data-video-link>Video</a><a href="#make">Make your own</a></nav>
+  <a class="btn sm primary" href="#download">Download</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="sky"></div><div class="stars" id="stars"></div><div class="moon" data-depth="0.15"></div>
+  <div class="hills" data-depth="0.35"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" id="hills"></svg></div>
+  <div class="embers" id="embers"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv"><b id="ver">v1</b>Minecraft launcher for friends</span>
+      <h1 class="rv" style="--d:.08s">Your crew's Minecraft, <em>one click away.</em></h1>
+      <p class="lead rv" style="--d:.16s">Press <b>Install</b>, then <b>Play</b>. Campfire sets up Minecraft, Java, the mods and the server for you, and keeps everything in sync.</p>
+      <div class="cta rv" style="--d:.24s">
+        <a class="btn lg primary" id="hero-dl" href="#download"><svg class="i"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download</span></a>
+        <a class="btn lg" data-repo href="https://github.com/ZDStudios/campfire" target="_blank" rel="noopener"><svg class="i"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+      </div>
+      <div class="cta-note rv" style="--d:.32s"><span>✓ Free &amp; open source</span><span>✓ Windows &amp; Linux</span><span>✓ Updates itself</span></div>
+    </div>
+    <div class="shot-frame rv" id="hero-shot" style="--d:.2s"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot-home.jpg" alt="Campfire home screen with a server ready to play" width="1890" height="1200"></div>
+  </div>
+  <svg class="i scroll-hint" style="width:26px;height:26px"><path d="m6 9 6 6 6-6"/></svg>
+</section>
+
+<section id="servers"><div class="wrap">
+  <div class="sec-head rv"><div class="kicker">Our servers</div><h2>Jump straight in.</h2><p>These servers are built into Campfire. Install one and the launcher handles the rest.</p></div>
+  <div class="servers" id="server-list"><p class="faint">Loading servers…</p></div>
+</div></section>
+
+<section id="own" hidden><div class="wrap oss">
+  <div class="rv"><div class="sec-head" style="margin-bottom:24px"><div class="kicker">Your servers</div><h2>Your crew's servers, on everyone's Home screen.</h2>
+    <p>List your servers in one JSON file and host it anywhere. Every Campfire shows them with live player counts, and <b>Install</b> sets up the whole pack. Change the file and everyone updates on their next Play.</p></div>
+    <a class="btn" data-repo href="https://github.com/ZDStudios/campfire" target="_blank" rel="noopener">Read the feed format</a></div>
+  <pre class="code rv" style="--d:.1s"><span class="c">// servers.json</span>
+{ <span class="k">"servers"</span>: [{
+    <span class="k">"id"</span>: "ember-valley",
+    <span class="k">"name"</span>: "Ember Valley SMP",
+    <span class="k">"address"</span>: "play.example.com",
+    <span class="k">"minecraft"</span>: "1.21.1",
+    <span class="k">"loader"</span>: { "type": "fabric" },
+    <span class="k">"pack"</span>: { "url": "https://…/client.zip",
+              "sha256": "…" }
+}] }</pre>
+</div></section>
+
+<section id="how" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head rv"><div class="kicker">How it works</div><h2>Three clicks. That's the setup.</h2></div>
+  <div class="steps">
+    <div class="step rv"><h3>Install Campfire</h3><p>Pick a theme and sign in with the Microsoft account that owns Minecraft. No Java to install, nothing to configure.</p></div>
+    <div class="step rv" style="--d:.1s"><h3>Press Install</h3><p>Campfire downloads Minecraft, the right Java, the mod loader, the server's mods, configs and shaders, then adds the server to your list.</p></div>
+    <div class="step rv" style="--d:.2s"><h3>Press Play</h3><p>It checks for updates first, then drops you straight into the server. When the pack changes, you get it automatically.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head rv"><div class="kicker">Features</div><h2>Everything a good launcher does, minus the fiddling.</h2><p>Prism-level power where you want it, one button where you don't.</p></div>
+  <div class="bento">
+    <div class="tile t-wide rv"><div class="ic"><svg class="i"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></div>
+      <h3>Every server gets its own page</h3><p>Live player count, who's online, the pack, and an Advanced mode to add your own mods (with a warning first) and reset to the server pack with one click.</p>
+      <img class="shot" src="assets/shot-server.jpg" alt="Server page" loading="lazy"></div>
+    <div class="tile t-sm rv" style="--d:.08s"><div class="ic"><svg class="i"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></div>
+      <h3>Always in sync</h3><p>Server packs update when you press Play. Works alongside server-side sync mods too, and restarts the game for you when they update mods.</p></div>
+    <div class="tile t-sm rv"><div class="ic"><svg class="i"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+      <h3>Updates itself</h3><p>New versions download in the background. Restart when you're ready, or check by hand in Settings.</p></div>
+    <div class="tile t-wide rv" style="--d:.08s"><div class="ic"><svg class="i"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>
+      <h3>Modrinth &amp; CurseForge built in</h3><p>Search mods, modpacks, resource packs and shaders. Dependencies install themselves, and one button updates every mod.</p>
+      <img class="shot" src="assets/shot-browse.jpg" alt="Browse Modrinth" loading="lazy"></div>
+    <div class="tile t-sm rv"><div class="ic"><svg class="i"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <h3>Any version, any loader</h3><p>Vanilla, Fabric, Quilt, Forge and NeoForge. Import .mrpack, CurseForge and Prism packs.</p></div>
+    <div class="tile t-sm rv" style="--d:.08s"><div class="ic"><svg class="i"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+      <h3>Microsoft sign-in</h3><p>Your password goes straight to Microsoft. Campfire only keeps a sign-in token, encrypted on your PC.</p></div>
+    <div class="tile t-sm rv" style="--d:.16s"><div class="ic"><svg class="i"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
+      <h3>Windows &amp; Linux</h3><p>An installer, a portable exe, an AppImage and a .deb. Java comes from Mojang automatically.</p></div>
+  </div>
+</div></section>
+
+<section id="themes" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head rv"><div class="kicker">Make it yours</div><h2>Six themes. Try them here.</h2><p>Click one: this page switches too.</p></div>
+  <div class="theme-row rv" id="themes-row"></div>
+</div></section>
+
+<section id="video" hidden><div class="wrap">
+  <div class="sec-head center rv" style="text-align:center"><div class="kicker">Watch</div><h2>From download to playing in two minutes.</h2></div>
+  <div class="video-box rv"><video id="vid" controls preload="metadata" playsinline></video></div>
+</div></section>
+
+<section id="make"><div class="wrap oss">
+  <div class="rv"><div class="sec-head" style="margin-bottom:24px"><div class="kicker">Open source</div><h2>Run your own Campfire.</h2>
+    <p>Campfire is MIT-licensed. Fork it, point it at your own server list, change the name and colors, and ship your crew their own launcher. The server list is one JSON file you can host anywhere.</p></div>
+    <a class="btn primary" data-repo href="https://github.com/ZDStudios/campfire" target="_blank" rel="noopener">View on GitHub</a></div>
+  <pre class="code rv" style="--d:.1s"><span class="c"># 1. Get the code</span>
+<span class="k">git clone</span> <span data-repo-text>https://github.com/ZDStudios/campfire</span>
+<span class="c"># 2. Your name, server list and update URL</span>
+<span class="k">edit</span> src/brand.json  site/servers.json
+<span class="c"># 3. Build the installer + portable exe</span>
+<span class="k">npm install</span> &amp;&amp; <span class="k">npm run dist</span></pre>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="sec-head rv"><div class="kicker">Download</div><h2>Get Campfire <span id="dl-ver"></span></h2><p id="dl-sub">Pick your system. Everything else downloads inside the app.</p></div>
+  <div class="dl-grid" id="dl-grid"></div>
+  <div class="notes rv" id="notes" hidden></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="#top"><svg><use href="#logo"/></svg>Campfire</a><span>Made for friends who just want to play.</span><span style="margin-left:auto">Not affiliated with Mojang or Microsoft.</span></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); };
+
+// ----- scene: stepped hills, stars, embers -----
+(function scene() {
+  const s = (n) => (Math.sin(3 * 9.1 + n * 3.7) + 1) / 2;
+  const ridge = (base, amp, step, color) => { let d = `M0 ${base}`, x = 0; while (x < 400) { const w = step + Math.round(s(x + base) * step); const y = base - Math.round(s(x * 1.3 + base) * amp / 6) * 6; d += ` H${x} V${y} H${x + w}`; x += w; } return `<path d="${d} V140 H0Z" style="fill:var(${color});transition:fill .6s"/>`; };
+  const trees = [...Array(8)].map((_, i) => { const x = Math.round(14 + i * 52 + s(i * 7) * 26), h = 10 + Math.round(s(i) * 3) * 4; return `<rect x="${x}" y="${118 - h}" width="8" height="${h}" style="fill:var(--hill-3)"/><rect x="${x - 6}" y="${118 - h - 10}" width="20" height="12" style="fill:var(--hill-3)"/>`; }).join('');
+  $('#hills').innerHTML = ridge(80, 34, 26, '--hill-1') + ridge(102, 26, 20, '--hill-2') + trees + ridge(122, 12, 16, '--hill-3');
+  $('#stars').innerHTML = [...Array(70)].map(() => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 4}s;transform:scale(${.6 + Math.random()})"></i>`).join('');
+  $('#embers').innerHTML = [...Array(22)].map(() => `<i style="left:${Math.random() * 100}%;animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 12}s;--dx:${Math.round(Math.random() * 120 - 60)}px"></i>`).join('');
+})();
+
+// ----- motion: header, parallax, tilt, reveal -----
+addEventListener('scroll', () => {
+  $('header').classList.toggle('scrolled', scrollY > 20);
+  if (!reduce) document.querySelectorAll('[data-depth]').forEach(el => el.style.transform = `translateY(${scrollY * el.dataset.depth}px)`);
+}, { passive: true });
+const shot = $('#hero-shot');
+if (!reduce && matchMedia('(hover: hover)').matches) {
+  $('.hero').addEventListener('mousemove', (e) => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    shot.style.transform = `perspective(1400px) rotateY(${-9 + x * 8}deg) rotateX(${4 - y * 6}deg)`;
+  });
+}
+const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const watch = (root = document) => root.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+watch();
+
+// ----- themes -----
+const THEMES = [['ember', 'Ember', '#13100e', '#ff8a3d', '#ffb347'], ['midnight', 'Midnight', '#0c1018', '#5cc8ff', '#8fdcff'], ['grove', 'Grove', '#0e130f', '#8bd450', '#b5e67f'], ['nether', 'Nether', '#140c0c', '#ff5a3c', '#ff9a3c'], ['end', 'The End', '#100d16', '#e6dd7a', '#c79cff'], ['daylight', 'Daylight', '#f6f1ea', '#e8661e', '#7fb069']];
+const setTheme = (id) => {
+  const go = () => { document.documentElement.dataset.theme = id; document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('on', b.dataset.t === id)); };
+  try { localStorage.setItem('campfire-theme', id); } catch { }
+  document.startViewTransition && !reduce ? document.startViewTransition(go) : go();
+};
+$('#themes-row').innerHTML = THEMES.map(([id, n, a, b, c]) => `<button class="theme-btn" data-t="${id}"><div class="pv" style="background:linear-gradient(160deg,${a} 40%,${b} 140%)"></div><div class="nm">${n}<b><i style="background:${a};outline:1px solid #8884"></i><i style="background:${b}"></i><i style="background:${c}"></i></b></div></button>`).join('');
+$('#themes-row').addEventListener('click', (e) => { const b = e.target.closest('.theme-btn'); if (b) setTheme(b.dataset.t); });
+try { const t = localStorage.getItem('campfire-theme'); if (t) document.documentElement.dataset.theme = t; } catch { }
+document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('on', b.dataset.t === document.documentElement.dataset.theme));
+
+// ----- site mode: site.json → { mode: "project" | "server", repo, video } -----
+const OS = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'windows';
+const mb = (n) => n ? (n / 1048576).toFixed(0) + ' MB' : '';
+const LOADERS = { fabric: 'Fabric', quilt: 'Quilt', forge: 'Forge', neoforge: 'NeoForge' };
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-copy]'); if (c) { navigator.clipboard.writeText(c.dataset.copy); toast('Address copied'); } });
+
+(async function init() {
+  const SITE = await fetch('site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ mode: 'server' }));
+  const repo = SITE.repo || 'ZDStudios/campfire';
+  document.querySelectorAll('[data-repo]').forEach(a => { a.href = 'https://github.com/' + repo; });
+  document.querySelectorAll('[data-repo-text]').forEach(el => { el.textContent = 'https://github.com/' + repo; });
+  if (SITE.mode === 'project') {
+    $('#servers').remove();
+    $('#own').hidden = false;
+    const nav = document.querySelector('nav.links a[href="#servers"]'); if (nav) nav.setAttribute('href', '#own');
+    watch($('#own'));
+    loadProjectDownloads(repo);
+  } else {
+    $('#own').remove();
+    loadServers();
+    loadServerDownloads();
+  }
+  if (SITE.video) {
+    $('#vid').src = SITE.video;
+    $('#vid').poster = SITE.poster || 'assets/video-poster.jpg';
+    $('#video').hidden = false; watch($('#video'));
+  } else document.querySelectorAll('[data-video-link]').forEach(a => a.remove());
+})();
+
+// ----- servers (server mode: live from servers.json + status from mcsrvstat.us) -----
+function loadServers() {
+  fetch('servers.json', { cache: 'no-cache' }).then(r => r.json()).then(feed => {
+    const list = (feed.servers || []).filter(s => !s.hidden);
+    $('#server-list').innerHTML = list.map((s, i) => `
+      <article class="srv rv" style="--d:${i * .08}s">
+        ${s.icon ? `<img class="logo" src="${esc(s.icon)}" alt="">` : `<div class="logo" style="width:96px;height:96px;border-radius:22px;background:var(--surface-2)"></div>`}
+        <div><h3>${esc(s.name)}</h3><p class="tag">${esc(s.tagline || '')}</p>
+          <div class="chips"><span class="chip">${esc(s.minecraft || '')}</span><span class="chip">${esc(s.loader && s.loader.type ? LOADERS[s.loader.type] || s.loader.type : 'Vanilla')}</span>
+          ${(s.tags || []).slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+        <div class="foot"><span class="chip" data-status="${esc(s.address || '')}"><span class="dot"></span>Checking…</span>
+          ${s.address ? `<span class="addr" data-copy="${esc(s.address)}" title="Copy address">${esc(s.address)}</span>` : ''}
+          <span style="flex:1"></span><a class="btn sm primary" href="#download">Play with Campfire</a></div>
+      </article>`).join('') || '<p class="faint">No servers yet.</p>';
+    watch($('#server-list'));
+    list.forEach(s => s.address && fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(s.address)}`).then(r => r.json()).then(st => {
+      const el = document.querySelector(`[data-status="${CSS.escape(s.address)}"]`);
+      if (el) el.innerHTML = st.online ? `<span class="dot on"></span>${st.players ? `${st.players.online}/${st.players.max} online` : 'Online'}` : `<span class="dot"></span>Offline`;
+    }).catch(() => { }));
+  }).catch(() => { $('#server-list').innerHTML = '<p class="faint">Couldn\'t load the server list.</p>'; });
+}
+
+// ----- downloads -----
+const DL_KINDS = [
+  ['winSetup', 'windows', 'Windows', 'Installer · recommended', 'Installs in one click, adds shortcuts, updates itself.'],
+  ['winPortable', 'windows', 'Windows portable', 'Single .exe', 'No install. Keep it anywhere; it updates itself too.'],
+  ['linuxAppImage', 'linux', 'Linux AppImage', 'Any distro', 'Make it executable and run. Updates itself.'],
+  ['linuxDeb', 'linux', 'Debian / Ubuntu', '.deb package', 'Install with your package manager.'],
+];
+const WIN_ICON = '<svg class="i"><path d="M3 5.5 10 4.5v7H3zM12 4.2 21 3v8.5h-9zM3 13h7v7l-7-1zM12 13h9v8l-9-1.2z" fill="currentColor" stroke="none"/></svg>';
+const TUX_ICON = '<svg class="i"><path d="M12 3c-2.2 0-3 2-3 4.5 0 1.7-1.6 3-3 5.5-1.2 2.2-1 4 0 5 .6.6 2 .5 3 0 1-.4 2-.5 3-.5s2 .1 3 .5c1 .5 2.4.6 3 0 1-1 1.2-2.8 0-5-1.4-2.5-3-3.8-3-5.5C15 5 14.2 3 12 3z"/></svg>';
+function renderDownloads(version, files, notes) {
+  $('#ver').textContent = 'v' + version;
+  $('#dl-ver').textContent = version;
+  const items = DL_KINDS.filter(([k]) => files[k]);
+  const rec = OS === 'linux' ? 'linuxAppImage' : 'winSetup';
+  $('#dl-grid').innerHTML = items.map(([k, os, title, sub, desc], i) => `
+    <a class="dl rv ${k === rec ? 'rec' : ''}" style="--d:${i * .06}s" href="${esc(files[k].href)}" download>
+      <span class="os">${os === 'windows' ? WIN_ICON : TUX_ICON}${title}</span>
+      <span class="meta">${sub} · ${mb(files[k].size)}</span><span class="faint" style="font-size:14px">${desc}</span>
+      <span class="go">${k === rec ? 'Recommended for you · ' : ''}Download →</span></a>`).join('') || '<p class="faint">No downloads yet.</p>';
+  watch($('#dl-grid'));
+  if (files[rec]) { $('#hero-dl').href = files[rec].href; $('#hero-dl span').textContent = `Download for ${OS === 'linux' ? 'Linux' : 'Windows'}`; }
+  if (notes) {
+    const html = esc(notes).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>')
+      .split('\n').map(l => l.trim()).filter(l => l.startsWith('- ')).map(l => '<li>' + l.slice(2) + '</li>').join('');
+    if (html) { $('#notes').innerHTML = `<b>What's new in ${esc(version)}</b><ul>${html}</ul>`; $('#notes').hidden = false; watch(); }
+  }
+}
+// Server mode: the launcher's own update server (updates/campfire.json).
+function loadServerDownloads() {
+  fetch('updates/campfire.json', { cache: 'no-cache' }).then(r => r.json()).then(m => {
+    const files = {};
+    for (const [k, f] of Object.entries(m.files || {})) files[k] = { href: 'updates/' + encodeURIComponent(f.name), size: f.size };
+    renderDownloads(m.version, files, m.notes);
+  }).catch(() => { $('#dl-grid').innerHTML = '<p class="faint">Downloads are being prepared.</p>'; });
+}
+// Project mode: the latest GitHub Release.
+function loadProjectDownloads(repo) {
+  fetch(`https://api.github.com/repos/${repo}/releases/latest`).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(rel => {
+    const files = {};
+    for (const a of rel.assets || []) {
+      const k = /Setup-.*\.exe$/i.test(a.name) ? 'winSetup' : /Portable\.exe$/i.test(a.name) ? 'winPortable' : /\.AppImage$/i.test(a.name) ? 'linuxAppImage' : /\.deb$/i.test(a.name) ? 'linuxDeb' : null;
+      if (k) files[k] = { href: a.browser_download_url, size: a.size };
+    }
+    renderDownloads(String(rel.tag_name || '').replace(/^v/, ''), files, rel.body);
+  }).catch(() => { $('#dl-grid').innerHTML = `<p class="faint">See the <a href="https://github.com/${esc(repo)}/releases" style="color:var(--accent)">releases page</a>.</p>`; });
+}
+</script>
+</body>
+</html>

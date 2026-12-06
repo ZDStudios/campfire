@@ -1,0 +1,30 @@
+{
+  "title": "Ember Valley",
+  "announcement": "Season 2 starts Friday at 8pm!",
+  "servers": [
+    {
+      "id": "ember-valley",
+      "name": "Ember Valley SMP",
+      "featured": true,
+      "tagline": "Survival with friends, a sprinkle of Create, sunsets every night.",
+      "description": "A cozy **Fabric 1.21.1** survival world for a small group of friends.\n\nPress **Install** once and Campfire sets up everything. Every **Play** checks for a newer pack first.",
+      "address": "play.example.com",
+      "minecraft": "1.21.1",
+      "loader": { "type": "fabric", "version": "0.16.10" },
+      "pack": { "url": "https://example.com/EmberValley-Client.zip", "sha256": "<sha256 of the zip>" },
+      "sync": { "name": "Valley Sync", "stateFile": "config/valleysync-state.json" },
+      "memoryMB": 6144,
+      "icon": "https://example.com/ember-valley.png",
+      "tags": ["Survival", "Create"]
+    },
+    {
+      "id": "ember-creative",
+      "name": "Ember Valley Creative",
+      "tagline": "Plan builds before they go on the main map.",
+      "address": "creative.example.com",
+      "minecraft": "1.21.1",
+      "loader": null,
+      "tags": ["Creative"]
+    }
+  ]
+}

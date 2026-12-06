@@ -1,0 +1,6 @@
+- **Server pages:** every server gets its own page with Overview, Mods, Logs and Advanced tabs, live players and pack details.
+- **Advanced mode:** add your own mods (with a warning first), reset to the server pack, re-download the pack, tune memory.
+- **Sync mods:** describe a server-side sync mod in your feed (`sync: { name, stateFile }`). When it updates mods on join, Campfire restarts the game for you.
+- **Smooth animations** across the whole app: page transitions, cards, tabs, themes.
+- **Sturdier downloads** on slow Wi-Fi and networks with broken IPv6, and Linux fixes (Java permissions, readable logs).
+- Fresh installs start with an empty server list. Add yours in Settings → Server feed.

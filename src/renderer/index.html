@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: file:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; media-src https:">
+  <title>Campfire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="titlebar">
+      <div class="brand"><span id="brand-logo"></span><span id="brand-name">Campfire</span></div>
+      <div class="spacer"></div>
+      <div class="winbtns">
+        <button data-act="win-min" title="Minimize"><svg viewBox="0 0 14 14"><path d="M2 7h10"/></svg></button>
+        <button data-act="win-max" title="Maximize"><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" rx="1"/></svg></button>
+        <button data-act="win-close" class="close" title="Close"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+      </div>
+    </header>
+    <nav class="sidebar" id="sidebar"></nav>
+    <main id="main"></main>
+  </div>
+  <div class="dock" id="dock"></div>
+  <div id="overlay"></div>
+  <script src="vendor/marked.js"></script>
+  <script src="vendor/purify.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/instance.js"></script>
+  <script src="js/browse.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/setup.js"></script>
+  <script src="js/update.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

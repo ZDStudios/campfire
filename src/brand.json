@@ -1,0 +1,7 @@
+{
+  "name": "Campfire",
+  "tagline": "Your crew's Minecraft, one click away.",
+  "feedUrls": [],
+  "bundledFeed": "site/servers.json",
+  "updateUrl": "https://github.com/ZDStudios/campfire/releases/latest/download"
+}
