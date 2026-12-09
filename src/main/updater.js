@@ -140,7 +140,7 @@ function startAutoCheck(onAvailable) {
     const s = await check();
     if (s.status === 'available' && before !== 'available') onAvailable(s);
   };
-  setTimeout(run, 6000);
+  setTimeout(run, 1500);   // soon after boot: the window shows the prompt as soon as the check finishes
   clearInterval(timer);
   timer = setInterval(run, 4 * 3600e3);
 }

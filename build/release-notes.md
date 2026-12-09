@@ -1,3 +1,2 @@
-- **Living server packs:** point a server at a pack link that never changes. Campfire checks it every time you press Play and syncs before launching, so your mods always match the server and you never get "channel missing" errors when joining.
-- **Faster pack updates:** only new or changed mods download; mods the server dropped are removed.
-- Server pages, Advanced mode, sync-mod support and smoother animations from 1.2.1.
+- **Update popup at startup:** when a new version is out, Campfire asks right away. Press **Yes, update now** and it opens Settings, downloads the update with a progress bar, and restarts by itself to finish.
+- Living server packs from 1.2.2: your mods are checked against the server every time you press Play.

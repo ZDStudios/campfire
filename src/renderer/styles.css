@@ -420,3 +420,5 @@ main { view-transition-name: page; }
 .adv-grid h3 svg { color: var(--accent); }
 @media (max-width: 1100px) { .srv-grid, .adv-grid { grid-template-columns: 1fr; } .srv-hero .content.srv-hero-row { flex-wrap: wrap; } }
 .md p + p, .md p + ul, .md ul + p { margin-top: 10px; }
+
+#st-updates.flash > .card { box-shadow: 0 0 0 2px var(--accent); transition: box-shadow .4s; }
