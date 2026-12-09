@@ -10,7 +10,7 @@ const { open, readAllEntries, readEntry } = require('@xmcl/unzip');
 const paths = require('./paths');
 const store = require('./store');
 const instances = require('./instances');
-const { fetchJson, download, downloadMany, fileMatches } = require('./net');
+const { fetchJson, download, downloadMany, fileMatches, fetchRaw } = require('./net');
 
 const NEVER_OVERWRITE = new Set(['options.txt', 'servers.dat', 'optionsof.txt', 'optionsshaders.txt']);
 
@@ -243,9 +243,27 @@ async function resolveModrinthMod(spec, mc, loaderType) {
 function mb(n) { return (n / 1048576).toFixed(0) + ' MB'; }
 
 /** Download (or reuse) a server's pack into the cache, keeping only the newest copy per server. */
+/** A pack pinned by sha256/sha1/version only changes when the feed changes. Anything else is a "living" pack:
+ *  the file behind its URL can be replaced, and Campfire checks its revision on every Play. */
+function isPinned(p) { return !!(p && (p.sha256 || p.sha1 || p.version)); }
+
+/** Current revision of a server's pack: the pin, or the host's ETag / Last-Modified+size. null if unreachable. */
+async function packRevision(server) {
+  const p = server && server.pack;
+  if (!p || !p.url) return null;
+  if (isPinned(p)) return String(p.sha256 || p.sha1 || p.version);
+  try {
+    const res = await fetchRaw(p.url, { method: 'HEAD', timeout: 10000 });
+    const etag = res.headers.get('etag');
+    const lm = res.headers.get('last-modified');
+    return etag || (lm ? lm + '|' + (res.headers.get('content-length') || '') : null);
+  } catch { return null; }
+}
+
 async function fetchServerPack(server, task, from = 0, to = 0.3) {
   const p = server.pack;
-  const key = crypto.createHash('sha1').update(p.url + '|' + (p.sha256 || p.sha1 || p.version || '')).digest('hex').slice(0, 12);
+  const rev = server._packRev || p.sha256 || p.sha1 || p.version || '';
+  const key = crypto.createHash('sha1').update(p.url + '|' + rev).digest('hex').slice(0, 12);
   const ext = /\.mrpack(\?|$)/i.test(p.url) ? '.mrpack' : '.zip';
   const dir = path.join(paths.cache(), 'packs');
   const packFile = path.join(dir, `${server.id}-${key}${ext}`);
@@ -303,4 +321,4 @@ async function serverGameInfo(server) {
   throw new Error(`Server "${server.name}" has no Minecraft version in the feed`);
 }
 
-module.exports = { importPackFile, syncServer, serverHash, serverGameInfo, readMrpack, readAnyPack, readFolderZip, applyDesired, loaderFromDeps };
+module.exports = { isPinned, packRevision, importPackFile, syncServer, serverHash, serverGameInfo, readMrpack, readAnyPack, readFolderZip, applyDesired, loaderFromDeps };

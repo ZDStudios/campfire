@@ -44,7 +44,7 @@ edit the file. Nobody needs to reinstall anything.
 | `address` | `host:port`. Written into the in-game server list, and Play joins it directly. |
 | `minecraft` / `loader` | Game version and mod loader: `fabric`, `quilt`, `forge`, `neoforge`, or `null` for vanilla. Pin `version` to match the server; `"latest"` picks the newest build on first install and then keeps it. |
 | `mods` | Modrinth slugs or ids (`"sodium"`, `"automodpack"`, `"slug@versionId"`). The newest release for this game version and loader is installed. |
-| `pack` | The full client, downloaded on Install: a Modrinth `.mrpack`, a CurseForge zip, a Prism export, or a plain zip of a game folder (`mods/`, `config/`, `shaderpacks/`, `options.txt` …, optionally inside one top folder). Add `sha256` (recommended, and required for plain-HTTP links) or `version`. |
+| `pack` | The full client, downloaded on Install: a Modrinth `.mrpack`, a CurseForge zip, a Prism export, or a plain zip of a game folder (`mods/`, `config/`, `shaderpacks/`, `options.txt` …, optionally inside one top folder). **Pinned** (`sha256`, `sha1` or `version`): it only changes when you edit the feed. **Living** (just `url`): the file behind the link can be replaced at any time; Campfire checks it (ETag / Last-Modified) every time someone presses Play and syncs before launching. Use an `.mrpack` for living packs so updates only download what changed. |
 | `files` | Any extra file, put at `path` inside the instance. |
 | `sync` | For servers running a mod that syncs client mods on join: `{ "name": "…", "stateFile": "config/…-state.json" }`. The state file (relative to the game folder) must list the mods it manages under `"managed"`. Campfire restarts the game after the mod updates and closes it, and shows those mods as server mods. |
 | `automodpack` | `{ "fingerprint": "…" }` for servers running AutoModpack: pre-trusts the server so players don't have to paste it. |
@@ -60,6 +60,20 @@ edit the file. Nobody needs to reinstall anything.
 
 A pack never installs `servers.dat` (Campfire manages the server list) or AutoModpack's private folder.
 `options.txt` is only written the first time, so players keep their own settings.
+
+## Living packs (recommended for modded servers)
+
+Host the pack at a link that never changes and replace the file whenever the server's mods change
+(ideally generated from the server's own `mods/` folder by a script). Point the feed at it with no hash:
+
+```json
+"pack": { "url": "https://files.example.com/f/my-pack/MyServer.mrpack" }
+```
+
+Every Play does a quick HEAD request. If the file changed, Campfire downloads the new `.mrpack` and only the mods that
+are new or different, removes the ones that left, and launches with exactly the server's mod set. Players
+never join with missing mods, so there are no "channel missing on the client side" errors.
+The host must send an `ETag` or `Last-Modified` header (almost all do).
 
 ## How updates work
 

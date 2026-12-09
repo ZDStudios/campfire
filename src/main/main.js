@@ -86,6 +86,14 @@ async function play(instanceId, { join } = {}) {
         if (server && packs.serverHash(server) !== inst.serverHash) {
           task.update('Updating to the latest server pack', 0.03);
           inst = await installServer(server.id, task);
+        } else if (server && server.pack && server.pack.url && !packs.isPinned(server.pack)) {
+          // Living pack: same link, new content. Sync before launching so the mods match the server exactly.
+          task.update('Checking the server pack', 0.03);
+          const rev = await packs.packRevision(server);
+          if (rev && rev !== inst.packRev) {
+            task.update('The server pack changed: updating', 0.03);
+            inst = await installServer(server.id, task);
+          }
         }
       }
       const scaled = inst.serverId ? { update: (d, p) => task.update(d, p == null ? null : 0.6 + p * 0.35) } : task;

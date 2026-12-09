@@ -66,7 +66,7 @@ function create({ id, name, minecraft, loader, iconRemote, serverId, group, extr
 
 function update(id, patch) {
   const cur = get(id);
-  const allowed = ['name', 'memoryMB', 'jvmArgs', 'minecraft', 'loader', 'group', 'lastPlayed', 'playtimeMs', 'versionId', 'iconRemote', 'iconRev', 'server', 'serverHash', 'packVersion', 'autoJoin', 'sync'];
+  const allowed = ['name', 'memoryMB', 'jvmArgs', 'minecraft', 'loader', 'group', 'lastPlayed', 'playtimeMs', 'versionId', 'iconRemote', 'iconRev', 'server', 'serverHash', 'packVersion', 'autoJoin', 'sync', 'packRev'];
   for (const k of Object.keys(patch)) if (allowed.includes(k)) cur[k] = patch[k];
   return save(cur);
 }

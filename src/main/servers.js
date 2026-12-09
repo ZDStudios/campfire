@@ -48,13 +48,14 @@ async function installServer(serverId, task) {
     try { const st = await feed.status(server.address); if (st.favicon) inst = instances.setIconFromDataUrl(id, st.favicon); } catch { }
   }
   task.update('Syncing mods', 0.02);
+  server._packRev = await packs.packRevision(server);
   await packs.syncServer(inst, server, task);
   trustAutomodpack(inst, server);
   const scaled = { update: (d, p) => task.update(d, p == null ? null : 0.6 + p * 0.38) };
   const res = await game.ensureInstalled(inst, scaled);
   await addToServerList(inst, server);
   return instances.update(id, {
-    serverHash: packs.serverHash(server), server: { address: server.address, name: server.name }, versionId: res.versionId, sync: syncInfo(server),
+    serverHash: packs.serverHash(server), packRev: server._packRev || null, server: { address: server.address, name: server.name }, versionId: res.versionId, sync: syncInfo(server),
     loader: inst.loader ? { ...inst.loader, version: res.loaderVersion || inst.loader.version } : null,
   });
 }
