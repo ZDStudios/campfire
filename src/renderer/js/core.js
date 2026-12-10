@@ -48,6 +48,17 @@ function avatarUrl(acc, size = 64) {
   if (!acc) return 'https://mc-heads.net/avatar/MHF_Steve/' + size;
   return `https://mc-heads.net/avatar/${acc.type === 'offline' ? 'MHF_Steve' : acc.id}/${size}`;
 }
+// Face for a player in a server's "online now" list. The feed can give one per name ("faces").
+// Otherwise it is looked up by account id, never by name: a name alone can belong to someone else,
+// and offline-style ids (version 3, used by bots and offline servers) have no Mojang account.
+function playerFaceUrl(server, player, size = 32) {
+  const { name, id } = typeof player === 'string' ? { name: player } : player;
+  const custom = server.faces && Object.prototype.hasOwnProperty.call(server.faces, name) && server.faces[name];
+  if (custom) return custom;
+  const hex = String(id || '').replace(/-/g, '');
+  const real = hex.length === 32 && hex[12] !== '3' && !/^0+$/.test(hex);
+  return `https://mc-heads.net/avatar/${real ? hex : id ? 'MHF_Steve' : encodeURIComponent(name)}/${size}`;
+}
 function currentAccount() { return S.accounts.find(a => a.id === S.selected) || null; }
 function greeting() {
   const h = new Date().getHours();

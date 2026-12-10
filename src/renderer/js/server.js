@@ -114,7 +114,7 @@ PAGES.server = {
     if (!st.online) { box.innerHTML = `<h3>Online now</h3><p class="faint" style="margin-top:6px">The server is offline right now.</p>`; return; }
     const p = st.players || { online: 0, max: 0, sample: [] };
     box.innerHTML = `<div class="row"><h3 class="grow">Online now</h3><span class="big-num"><b data-count="${p.online}">0</b><span class="faint"> / ${p.max}</span></span></div>
-      ${p.sample && p.sample.length ? `<div class="player-row">${p.sample.map((n, i) => `<span class="player" style="--i:${i}"><img src="https://mc-heads.net/avatar/${esc(n)}/32" alt="">${esc(n)}</span>`).join('')}</div>`
+      ${p.sample && p.sample.length ? `<div class="player-row">${p.sample.map((pl, i) => `<span class="player" style="--i:${i}"><img src="${esc(playerFaceUrl(s, pl))}" alt="">${esc(typeof pl === 'string' ? pl : pl.name)}</span>`).join('')}</div>`
         : `<p class="faint" style="margin-top:6px">${p.online ? 'Players are online (names hidden by the server).' : 'Nobody is on yet. Be the first!'}</p>`}
       ${st.motd ? `<p class="muted mono" style="margin-top:12px;font-size:12px">${esc(st.motd)}</p>` : ''}`;
     countUp(box);

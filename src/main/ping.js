@@ -75,7 +75,7 @@ async function ping(address, timeout = 4000) {
         done(null, {
           online: true,
           latency: Date.now() - started,
-          players: json.players ? { online: json.players.online, max: json.players.max, sample: (json.players.sample || []).map(p => p.name) } : null,
+          players: json.players ? { online: json.players.online, max: json.players.max, sample: (json.players.sample || []).map(p => ({ name: p.name, id: p.id })) } : null,
           version: json.version ? json.version.name : null,
           motd: flatten(json.description).replace(/§./g, ''),
           favicon: json.favicon || null,

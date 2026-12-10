@@ -1,7 +1,7 @@
 {
   "name": "campfire-launcher",
   "productName": "Campfire",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "A Minecraft launcher for friends: one-click server packs, Microsoft login, instances, Modrinth and CurseForge.",
   "homepage": "https://zdstudios.github.io/campfire/",
   "main": "src/main/main.js",

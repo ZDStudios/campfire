@@ -1,2 +1,2 @@
-- **Update popup at startup:** when a new version is out, Campfire asks right away. Press **Yes, update now** and it opens Settings, downloads the update with a progress bar, and restarts by itself to finish.
-- Living server packs from 1.2.2: your mods are checked against the server every time you press Play.
+- **Right faces in "Online now":** player faces are looked up by account instead of by name, and a server can supply its own face for a character with no Mojang account.
+- **Update popup at startup:** when a new version is out, Campfire asks right away. Press **Yes, update now** and it downloads and restarts by itself.

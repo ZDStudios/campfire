@@ -31,6 +31,7 @@ edit the file. Nobody needs to reinstall anything.
       "icon": "https://example.com/icon.png",
       "banner": "https://example.com/banner.jpg",
       "website": "https://example.com",
+      "faces": { "GuideBot": "https://example.com/guidebot.png" },
       "tags": ["Modded", "Create"],
       "hidden": false
     }
@@ -43,6 +44,7 @@ edit the file. Nobody needs to reinstall anything.
 | `id` | Stable id. The instance is stored as `server-<id>`; changing it creates a new instance. |
 | `address` | `host:port`. Written into the in-game server list, and Play joins it directly. |
 | `minecraft` / `loader` | Game version and mod loader: `fabric`, `quilt`, `forge`, `neoforge`, or `null` for vanilla. Pin `version` to match the server; `"latest"` picks the newest build on first install and then keeps it. |
+| `faces` | Face image per player name for the "Online now" list, for characters without a Mojang account. Other players' faces are looked up by account id. |
 | `mods` | Modrinth slugs or ids (`"sodium"`, `"automodpack"`, `"slug@versionId"`). The newest release for this game version and loader is installed. |
 | `pack` | The full client, downloaded on Install: a Modrinth `.mrpack`, a CurseForge zip, a Prism export, or a plain zip of a game folder (`mods/`, `config/`, `shaderpacks/`, `options.txt` …, optionally inside one top folder). **Pinned** (`sha256`, `sha1` or `version`): it only changes when you edit the feed. **Living** (just `url`): the file behind the link can be replaced at any time; Campfire checks it (ETag / Last-Modified) every time someone presses Play and syncs before launching. Use an `.mrpack` for living packs so updates only download what changed. |
 | `files` | Any extra file, put at `path` inside the instance. |
